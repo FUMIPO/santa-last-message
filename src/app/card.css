@@ -1,0 +1,411 @@
+.chat-attachment {
+  width: min(270px, 85%);
+  margin: 24px 0 0 42px;
+}
+.chat-attachment > p {
+  margin: 0 0 8px;
+  color: #5b6254;
+  font-size: 0.78rem;
+}
+.envelope-button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+.envelope-button > span {
+  display: block;
+  padding: 8px;
+  color: var(--color-main);
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+.envelope-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  border: 1px solid #d5c396;
+  border-radius: 5px;
+  color: #49392a;
+  background: #fffaf0;
+  box-shadow: 0 7px 18px #3c302321;
+}
+.envelope-art::before {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #dbcba6;
+  content: '';
+}
+.envelope-art::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(32deg, transparent 49.5%, #e8dcc5 50%, transparent 50.5%),
+    linear-gradient(-32deg, transparent 49.5%, #e8dcc5 50%, transparent 50.5%);
+  content: '';
+  pointer-events: none;
+}
+.envelope-stamp {
+  position: absolute;
+  top: 12%;
+  right: 7%;
+  display: grid;
+  width: 39px;
+  height: 39px;
+  align-content: center;
+  border: 1px solid #a87e3c;
+  border-radius: 50%;
+  color: #886531;
+  font-family: Georgia, serif;
+  line-height: 1;
+  text-align: center;
+  transform: rotate(12deg);
+}
+.envelope-stamp span {
+  font-size: 6px;
+}
+.envelope-stamp strong {
+  font-size: 11px;
+}
+.envelope-address {
+  position: absolute;
+  inset: 20% 19% 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.3;
+  text-align: center;
+}
+.envelope-address span {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+}
+.envelope-address strong {
+  max-width: 100%;
+  margin: 5px 0;
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.envelope-address small {
+  color: #806b4e;
+  font-family: Georgia, serif;
+  font-size: 10px;
+}
+.envelope-seal,
+.opening-wax {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 2px solid #ac5860;
+  border-radius: 50%;
+  color: #f0d894;
+  background: #8b2332;
+  box-shadow: 0 2px 5px #53202c44;
+}
+.envelope-seal {
+  position: absolute;
+  z-index: 1;
+  bottom: 6%;
+  left: calc(50% - 15px);
+}
+.opening-screen {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  color: #fffaf0;
+  background: radial-gradient(ellipse at 50% 45%, #355a4b, #101c2c 75%);
+}
+.opening-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(32px, env(safe-area-inset-top))
+    max(28px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom))
+    max(28px, env(safe-area-inset-left));
+  text-align: center;
+}
+.opening-content h1 {
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  font-size: 1.4rem;
+}
+.opening-content > p {
+  font-size: 0.88rem;
+}
+.opening-scene {
+  position: relative;
+  width: min(280px, 80vw);
+  height: 260px;
+  margin: 30px 0;
+}
+.opening-glow {
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f8eab9cc, transparent 70%);
+}
+.opening-envelope {
+  position: absolute;
+  z-index: 2;
+  top: 80px;
+  width: 100%;
+}
+.opening-envelope .envelope-seal {
+  opacity: 0;
+}
+.opening-flap {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background: #f4e9d4;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+}
+.opening-wax {
+  position: absolute;
+  z-index: 3;
+  top: 55px;
+  left: calc(50% - 15px);
+}
+.opening-card {
+  position: absolute;
+  z-index: 1;
+  top: 95px;
+  left: 18%;
+  display: grid;
+  width: 64%;
+  height: 145px;
+  align-content: center;
+  border: 3px double #c4a351;
+  color: #8b2332;
+  background: #fffaf0;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.3;
+}
+.opening-card span {
+  color: #b48c35;
+  font-size: 18px;
+}
+.opening-sparkles {
+  position: absolute;
+  z-index: 4;
+  inset: 20px 0 auto;
+  color: #f2d879;
+  font-size: 26px;
+  letter-spacing: 0.3em;
+}
+.opening-skip {
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 1px solid #d6c499;
+  border-radius: 5px;
+  color: #fff;
+  background: #142d27;
+}
+.card-screen {
+  min-height: 100svh;
+  padding: max(30px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+  background: #f2eee2;
+  text-align: center;
+}
+.card-page-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #8b2332;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.card-page-heading h1 {
+  margin: 10px 0;
+  color: var(--color-main);
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  font-size: 1.5rem;
+}
+.card-page-heading > p:last-child {
+  color: #625a4d;
+  font-size: 0.82rem;
+}
+.card-render-stage {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 400px;
+  height: 600px;
+  pointer-events: none;
+}
+.certificate {
+  width: 400px;
+  height: 600px;
+  padding: 15px;
+  color: #302820;
+  background: #f8f2e3;
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  text-align: center;
+}
+.certificate-border {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 22px;
+  border: 4px double #b4954e;
+  outline: 1px solid #d7c6a0;
+  outline-offset: -9px;
+}
+.certificate-holly {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  width: 30px;
+  height: 30px;
+}
+.certificate-tree {
+  position: absolute;
+  right: 15px;
+  bottom: 13px;
+  width: 23px;
+  height: 30px;
+}
+.certificate-ornament {
+  color: #8b2332;
+  font-size: 14px;
+  line-height: 1;
+}
+.certificate-title {
+  color: #8b2332;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-style: italic;
+  line-height: 1.2;
+}
+.certificate-subtitle {
+  color: #705b37;
+  font-family: Georgia, serif;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+}
+.certificate-santa {
+  width: 73px;
+}
+.certificate-santa .santa-illustration {
+  filter: none;
+}
+.certificate-name {
+  width: 100%;
+  color: #163d30;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.certificate-body {
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.certificate-body p {
+  margin: 6px 0;
+}
+.certificate-body strong {
+  color: #8b2332;
+}
+.certificate-signature {
+  display: flex;
+  flex-direction: column;
+  color: #5f513f;
+  font-family: Georgia, serif;
+  line-height: 1.3;
+}
+.certificate-signature span {
+  font-size: 10px;
+}
+.certificate-signature strong {
+  color: #8b2332;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 400;
+}
+.certificate-footer {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 35px;
+  align-items: center;
+  justify-content: center;
+  color: #715b36;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+}
+.certificate-stamp {
+  position: absolute;
+  left: 0;
+  display: grid;
+  width: 35px;
+  height: 35px;
+  align-content: center;
+  border: 1px solid #a8884b;
+  border-radius: 50%;
+  color: #8b2332;
+  line-height: 1;
+  transform: rotate(-12deg);
+}
+.certificate-stamp span {
+  font-size: 5px;
+  letter-spacing: 0;
+}
+.certificate-stamp b {
+  font-size: 11px;
+}
+.card-preview {
+  max-width: 400px;
+  margin: 25px auto 0;
+  box-shadow: 0 15px 35px #493b2829;
+}
+.card-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.card-status {
+  margin: 30px 0;
+  color: #625a4d;
+  font-size: 0.88rem;
+}
+.card-save-hint {
+  color: #625a4d;
+  font-size: 0.78rem;
+}
+.card-actions {
+  display: grid;
+  gap: 12px;
+  margin: 20px auto 0;
+}
+.card-actions-secondary {
+  margin-top: 16px;
+}
+.card-actions-secondary .reset-link {
+  margin: 0;
+}
