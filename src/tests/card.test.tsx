@@ -1,7 +1,11 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { createRef } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { toBlob } from 'html-to-image';
 import CardScreen from '../components/screens/CardScreen';
+import ChristmasCard, {
+  cardDescription,
+} from '../components/card/ChristmasCard';
 import type { SantaConfig } from '../types/santa';
 
 vi.mock('html-to-image', () => ({ toBlob: vi.fn() }));
@@ -18,6 +22,28 @@ const config: SantaConfig = {
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+});
+
+test('低年齢向けカードと画像の代替テキストは同じ表記で入力内容を保持する', () => {
+  const young = {
+    ...config,
+    age: 6,
+    childName: '大切',
+    customGiftGiver: '約束の人',
+  };
+  const { container } = render(
+    <ChristmasCard config={young} year={2032} cardRef={createRef()} />,
+  );
+  const description = cardDescription(young, 2032);
+  for (const phrase of [
+    '大切ちゃんへ',
+    '6ねんかん',
+    '約束の人',
+    'クリスマスのまほう',
+  ]) {
+    expect(container).toHaveTextContent(phrase);
+    expect(description).toContain(phrase);
+  }
 });
 
 test('画像生成失敗を通知し、再試行で入力内容を反映しURLを解放する', async () => {

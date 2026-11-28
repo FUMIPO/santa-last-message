@@ -69,8 +69,9 @@ export default function SantaApp() {
           onReset={reset}
         />
       )}
-      {phase === 'notification' && (
+      {phase === 'notification' && config && (
         <NotificationScreen
+          age={config.age}
           onRead={() => setPhase('chat')}
           playSound={sound.play}
           soundError={sound.error}

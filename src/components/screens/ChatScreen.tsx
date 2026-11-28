@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Sparkles } from 'lucide-react';
 import { useSantaChat } from '../../hooks/useSantaChat';
+import { childText } from '../../lib/childText';
 import type { SantaConfig } from '../../types/santa';
 import SantaIllustration from '../ui/SantaIllustration';
 import ChristmasEnvelope from '../card/ChristmasEnvelope';
@@ -19,6 +20,7 @@ export default function ChatScreen({
   const { messages, step, choose } = useSantaChat(config, playSound);
   const endRef = useRef<HTMLDivElement>(null);
   const choicesRef = useRef<HTMLDivElement>(null);
+  const t = (text: string) => childText(config.age, text);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia?.(
@@ -44,14 +46,14 @@ export default function ChatScreen({
         <div>
           <h1 tabIndex={-1}>Santa Claus</h1>
           <p>
-            <span aria-hidden="true" /> 北極から接続中
+            <span aria-hidden="true" /> {t('北極から接続中')}
           </p>
         </div>
         <Sparkles className="chat-header-star" size={20} aria-hidden="true" />
       </header>
       {soundError && (
         <p className="chat-sound-error" role="status">
-          {soundError}
+          {t(soundError)}
         </p>
       )}
       <div className="chat-content">
@@ -88,7 +90,7 @@ export default function ChatScreen({
               <i />
               <i />
             </span>
-            サンタが入力中…
+            {t('サンタが入力中…')}
           </div>
         )}
         {step.type === 'choice' && (
@@ -99,7 +101,7 @@ export default function ChatScreen({
             tabIndex={-1}
             aria-labelledby="reply-prompt"
           >
-            <p id="reply-prompt">おへんじを選んでね</p>
+            <p id="reply-prompt">{t('おへんじを選んでね')}</p>
             {step.choices.map((choice) => (
               <button
                 key={choice.id}
@@ -114,15 +116,15 @@ export default function ChatScreen({
         )}
         {step.type === 'card' && (
           <div className="chat-attachment">
-            <p role="status">サンタさんからの贈りもの</p>
+            <p role="status">{t('サンタさんからの贈りもの')}</p>
             <button
               type="button"
               className="envelope-button"
               onClick={onOpenEnvelope}
-              aria-label="サンタさんからのカードを開く"
+              aria-label={t('サンタさんからのカードを開く')}
             >
               <ChristmasEnvelope config={config} />
-              <span>タップして開ける ✦</span>
+              <span>{t('タップして開ける ✦')}</span>
             </button>
           </div>
         )}

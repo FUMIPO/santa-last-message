@@ -71,7 +71,7 @@ test('キーボード、動きの軽減、モバイル表示と通信を確認�
     .getByRole('button', { name: 'サンタからのメッセージを受け取る' })
     .click();
   await page.clock.runFor(3000);
-  await expect(page.getByRole('img', { name: '未読' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'みどく' })).toBeVisible();
   await checkLayout(page);
   await page.getByRole('button', { name: 'メッセージを読む' }).click();
   for (let i = 0; i < 4; i++) await page.clock.runFor(3500);
@@ -108,7 +108,7 @@ test('キーボード、動きの軽減、モバイル表示と通信を確認�
     page.getByRole('button', { name: 'カードを共有する' }),
   ).not.toBeVisible();
   await expect(
-    page.getByText('画像を長押しして保存することもできます。'),
+    page.getByText('画像を長おしして保存することもできます。'),
   ).toBeVisible();
   await checkLayout(page);
   expect(

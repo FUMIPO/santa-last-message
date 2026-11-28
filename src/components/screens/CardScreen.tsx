@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Download, RotateCcw, Share2, Sparkles } from 'lucide-react';
 import ChristmasCard, { cardDescription } from '../card/ChristmasCard';
 import { useCardExport } from '../../hooks/useCardExport';
+import { childText } from '../../lib/childText';
 import type { SantaConfig } from '../../types/santa';
 
 export default function CardScreen({
@@ -18,6 +19,7 @@ export default function CardScreen({
   const cardRef = useRef<HTMLDivElement>(null);
   const { state, retry } = useCardExport(cardRef);
   const [shareError, setShareError] = useState('');
+  const t = (text: string) => childText(config.age, text);
   const filename = `santa-christmas-card-${year}.png`;
   const file =
     state.status === 'ready'
@@ -54,25 +56,25 @@ export default function CardScreen({
           <Sparkles size={14} aria-hidden="true" /> A GIFT FROM SANTA
         </p>
         <h1 tabIndex={-1}>きみへのクリスマスカード</h1>
-        <p>サンタさんからの、特別なおくりもの。</p>
+        <p>{t('サンタさんからの、特別なおくりもの。')}</p>
       </div>
       <div className="card-render-stage" aria-hidden="true">
         <ChristmasCard config={config} year={year} cardRef={cardRef} />
       </div>
       {state.status === 'loading' && (
         <p className="card-status" role="status">
-          カードを準備しています…
+          {t('カードを準備しています…')}
         </p>
       )}
       {state.status === 'error' && (
         <div className="card-status" role="alert">
-          <p>カードの画像を作れませんでした。もう一度お試しください。</p>
+          <p>{t('カードの画像を作れませんでした。もう一度お試しください。')}</p>
           <button
             type="button"
             className="button button-outline"
             onClick={retry}
           >
-            もう一度つくる
+            {t('もう一度つくる')}
           </button>
         </div>
       )}
@@ -89,7 +91,7 @@ export default function CardScreen({
             />
           </div>
           <p className="card-save-hint">
-            画像を長押しして保存することもできます。
+            {t('画像を長押しして保存することもできます。')}
           </p>
           <div className="card-actions">
             <a
@@ -98,7 +100,7 @@ export default function CardScreen({
               download={filename}
             >
               <Download size={18} aria-hidden="true" />
-              クリスマスカードを保存する
+              {t('クリスマスカードを保存する')}
             </a>
             {canShare && (
               <button
@@ -107,12 +109,12 @@ export default function CardScreen({
                 onClick={share}
               >
                 <Share2 size={18} aria-hidden="true" />
-                カードを共有する
+                {t('カードを共有する')}
               </button>
             )}
             {shareError && (
               <p className="field-error" role="alert">
-                {shareError}
+                {t(shareError)}
               </p>
             )}
           </div>
@@ -125,10 +127,10 @@ export default function CardScreen({
           onClick={onReplay}
         >
           <RotateCcw size={17} aria-hidden="true" />
-          もう一度メッセージを見る
+          {t('もう一度メッセージを見る')}
         </button>
         <button type="button" className="reset-link" onClick={onReset}>
-          最初に戻る
+          {t('最初に戻る')}
         </button>
       </div>
     </section>

@@ -1,9 +1,26 @@
 import { formatChildName, formatGiftGiver } from '../../lib/formatGiftGiver';
+import { childTemplate, childText } from '../../lib/childText';
 import type { SantaConfig } from '../../types/santa';
 import SantaIllustration from '../ui/SantaIllustration';
 
+function cardText(config: SantaConfig) {
+  const t = childTemplate(config.age);
+  const localize = (text: string) => childText(config.age, text);
+  return {
+    name: `${formatChildName(config)}へ`,
+    thanks: t`${config.age}年間、クリスマスを楽しみにしてくれてありがとう。`,
+    grown: localize('すてきに成長したきみへ、'),
+    handover: localize('今年からは、わしに代わって'),
+    giver: formatGiftGiver(config),
+    gift: localize('クリスマスプレゼントを届けてくれることになりました。'),
+    magic: localize('これからも、クリスマスの魔法と'),
+    kindness: localize('大切な人への思いやりを忘れないでね。'),
+  };
+}
+
 export function cardDescription(config: SantaConfig, year: number): string {
-  return `Merry Christmas。Special Christmas Certificate。${formatChildName(config)}へ。${config.age}年間、クリスマスを楽しみにしてくれてありがとう。すてきに成長したきみへ、今年からは、わしに代わって${formatGiftGiver(config)}がクリスマスプレゼントを届けてくれることになりました。これからも、クリスマスの魔法と大切な人への思いやりを忘れないでね。With love from the North Pole. Santa Claus. Christmas ${year}`;
+  const text = cardText(config);
+  return `Merry Christmas。Special Christmas Certificate。${text.name}。${text.thanks}${text.grown}${text.handover}${text.giver}が${text.gift}${text.magic}${text.kindness}With love from the North Pole. Santa Claus. Christmas ${year}`;
 }
 
 export default function ChristmasCard({
@@ -15,6 +32,7 @@ export default function ChristmasCard({
   year: number;
   cardRef: React.RefObject<HTMLDivElement | null>;
 }) {
+  const text = cardText(config);
   return (
     <div className="certificate" ref={cardRef}>
       <div className="certificate-border">
@@ -54,21 +72,21 @@ export default function ChristmasCard({
         <div className="certificate-santa">
           <SantaIllustration />
         </div>
-        <div className="certificate-name">{formatChildName(config)}へ</div>
+        <div className="certificate-name">{text.name}</div>
         <div className="certificate-body">
-          <p>{config.age}年間、クリスマスを楽しみにしてくれてありがとう。</p>
+          <p>{text.thanks}</p>
           <p>
-            すてきに成長したきみへ、
+            {text.grown}
             <br />
-            今年からは、わしに代わって
+            {text.handover}
             <br />
-            <strong>{formatGiftGiver(config)}</strong>が<br />
-            クリスマスプレゼントを届けてくれることになりました。
+            <strong>{text.giver}</strong>が<br />
+            {text.gift}
           </p>
           <p>
-            これからも、クリスマスの魔法と
+            {text.magic}
             <br />
-            大切な人への思いやりを忘れないでね。
+            {text.kindness}
           </p>
         </div>
         <div className="certificate-signature">

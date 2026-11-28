@@ -152,3 +152,80 @@ test('画像共有に対応した端末ではタップで PNG を共有できる
     `santa-christmas-card-${year}.png`,
   );
 });
+
+test('低年齢向けの表記がプレビューからカード画像まで反映される', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'はじめる' }).click();
+  await page.getByLabel(/お子さまの名前/).fill('大切な名前'.repeat(4));
+  await page.getByLabel(/お子さまの年齢/).selectOption('6');
+  await page.getByLabel(/プレゼントを引き継ぐ人/).selectOption('other');
+  const giver = '約束の人'.repeat(7) + '約束';
+  await page.getByLabel(/その他の呼び方/).fill(giver);
+  await page.getByRole('button', { name: '内容を確認する' }).click();
+  await page.getByText('チャットメッセージのプレビュー').click();
+  await expect(page.locator('.preview-content')).toContainText('6ねんかん');
+  await expect(page.locator('.preview-content')).toContainText('けいやく');
+  await page.clock.install();
+  await page
+    .getByRole('button', { name: 'サンタからのメッセージを受け取る' })
+    .click();
+  await expect(
+    page.getByRole('heading', { name: 'ほっきょくからのおたより' }),
+  ).toBeVisible();
+  await page.clock.runFor(3000);
+  await page.getByRole('button', { name: 'メッセージをよむ' }).click();
+  for (let i = 0; i < 4; i++) await page.clock.runFor(3500);
+  await page.getByRole('button', { name: 'なあに？' }).click();
+  for (let i = 0; i < 4; i++) await page.clock.runFor(3500);
+  await expect(page.locator('.chat-messages')).toContainText(giver);
+  await page.getByRole('button', { name: 'いままでありがとう！' }).click();
+  for (let i = 0; i < 6; i++) await page.clock.runFor(3500);
+  await page
+    .getByRole('button', { name: 'サンタさんからのカードをひらく' })
+    .click();
+  await page.clock.resume();
+  const preview = page.locator('.card-preview img');
+  await expect(preview).toBeVisible({ timeout: 30000 });
+  await expect(preview).toHaveAttribute('alt', /6ねんかん/);
+  await expect(preview).toHaveAttribute('alt', /大切な名前大切な名前/);
+  await expect(preview).toHaveAttribute('alt', /約束の人約束の人/);
+  expect(
+    await preview.evaluate((image: HTMLImageElement) => [
+      image.naturalWidth,
+      image.naturalHeight,
+    ]),
+  ).toEqual([1200, 1800]);
+  expect(
+    await page.locator('.certificate-border').evaluate((border) => {
+      const bounds = border.getBoundingClientRect();
+      return (
+        Array.from(border.children).some((child) => {
+          const rect = child.getBoundingClientRect();
+          return (
+            rect.left < bounds.left ||
+            rect.right > bounds.right ||
+            rect.top < bounds.top ||
+            rect.bottom > bounds.bottom
+          );
+        }) ||
+        Array.from(
+          border.querySelectorAll(
+            '.certificate-name, .certificate-body, .certificate-body p',
+          ),
+        ).some(
+          (element) =>
+            element.scrollHeight > element.clientHeight ||
+            element.scrollWidth > element.clientWidth,
+        ) ||
+        border.scrollHeight > border.clientHeight ||
+        border.scrollWidth > border.clientWidth
+      );
+    }),
+  ).toBe(false);
+  await expect(
+    page.getByRole('link', { name: 'クリスマスカードをほぞんする' }),
+  ).toBeVisible();
+});

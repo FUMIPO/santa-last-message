@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import SnowEffect from '../effects/SnowEffect';
 import ChristmasEnvelope from '../card/ChristmasEnvelope';
 import type { SantaConfig } from '../../types/santa';
+import { childText } from '../../lib/childText';
 
 export default function EnvelopeScreen({
   config,
@@ -12,6 +13,7 @@ export default function EnvelopeScreen({
   onComplete: () => void;
 }) {
   const reducedMotion = useReducedMotion();
+  const t = (text: string) => childText(config.age, text);
   useEffect(() => {
     const timer = window.setTimeout(onComplete, reducedMotion ? 0 : 3400);
     return () => window.clearTimeout(timer);
@@ -21,8 +23,8 @@ export default function EnvelopeScreen({
     <section className="opening-screen">
       <SnowEffect />
       <div className="opening-content">
-        <h1 tabIndex={-1}>サンタさんからの贈りもの</h1>
-        <p>きみだけのカードを開いているよ…</p>
+        <h1 tabIndex={-1}>{t('サンタさんからの贈りもの')}</h1>
+        <p>{t('きみだけのカードを開いているよ…')}</p>
         <div className="opening-scene" aria-hidden="true">
           <motion.div
             className="opening-glow"
@@ -72,7 +74,7 @@ export default function EnvelopeScreen({
           </motion.div>
         </div>
         <button type="button" className="opening-skip" onClick={onComplete}>
-          演出をスキップ
+          {t('演出をスキップ')}
         </button>
       </div>
     </section>

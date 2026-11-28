@@ -23,7 +23,7 @@ test('通知から分岐チャットと贈りものまで進む（音声OFF）',
     .getByRole('button', { name: 'サンタからのメッセージを受け取る' })
     .click();
   await expect(
-    page.getByRole('heading', { name: '北極からのおたより' }),
+    page.getByRole('heading', { name: '北きょくからのおたより' }),
   ).toBeVisible();
   await expect(page.getByText('設定内容')).not.toBeVisible();
   await page.clock.runFor(1500);
