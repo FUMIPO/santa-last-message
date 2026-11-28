@@ -46,10 +46,6 @@ test('キーボード、動きの軽減、モバイル表示と通信を確認�
       }
       return scroll.call(this, options);
     };
-    Object.defineProperty(navigator, 'canShare', {
-      configurable: true,
-      value: () => false,
-    });
   });
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/');
@@ -85,7 +81,9 @@ test('キーボード、動きの軽減、モバイル表示と通信を確認�
   await expect(page.getByRole('button', { name: 'なあに？' })).toBeFocused();
   await page.keyboard.press('Enter');
   for (let i = 0; i < 4; i++) await page.clock.runFor(3500);
-  await expect(page.getByText(/わしとママとの約束/)).toBeVisible();
+  await expect(
+    page.getByText(/わしとママは、プレゼントについて約束/),
+  ).toBeVisible();
   await checkLayout(page);
   await page.getByRole('button', { name: 'わかった！' }).click();
   for (let i = 0; i < 6; i++) await page.clock.runFor(3500);

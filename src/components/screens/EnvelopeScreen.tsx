@@ -74,7 +74,7 @@ export default function EnvelopeScreen({
           </motion.div>
         </div>
         <button type="button" className="opening-skip" onClick={onComplete}>
-          {t('演出をスキップ')}
+          {config.age <= 11 ? t('カードをすぐ見る') : '演出をスキップ'}
         </button>
       </div>
     </section>

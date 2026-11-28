@@ -1,26 +1,49 @@
 import { formatChildName, formatGiftGiver } from '../../lib/formatGiftGiver';
-import { childTemplate, childText } from '../../lib/childText';
 import type { SantaConfig } from '../../types/santa';
 import SantaIllustration from '../ui/SantaIllustration';
 
 function cardText(config: SantaConfig) {
-  const t = childTemplate(config.age);
-  const localize = (text: string) => childText(config.age, text);
+  const young = config.age <= 8;
+  const middle = config.age <= 11;
   return {
     name: `${formatChildName(config)}へ`,
-    thanks: t`${config.age}年間、クリスマスを楽しみにしてくれてありがとう。`,
-    grown: localize('すてきに成長したきみへ、'),
-    handover: localize('今年からは、わしに代わって'),
+    thanks: young
+      ? [
+          `${config.age}ねんかん、クリスマスを`,
+          'たのしみにしてくれて ありがとう。',
+        ]
+      : [`${config.age}年間、クリスマスを`, '楽しみにしてくれてありがとう。'],
+    grown: young ? 'おおきくなった きみへ、' : 'すてきに成長したきみへ、',
+    handover: young
+      ? 'ことしからは、わしに かわって'
+      : '今年からは、わしに代わって',
     giver: formatGiftGiver(config),
-    gift: localize('クリスマスプレゼントを届けてくれることになりました。'),
-    magic: localize('これからも、クリスマスの魔法と'),
-    kindness: localize('大切な人への思いやりを忘れないでね。'),
+    gift: young
+      ? ['クリスマスプレゼントを', 'とどけてくれることに なりました。']
+      : ['クリスマスプレゼントを', '届けてくれることになりました。'],
+    wish: young
+      ? [
+          'これからも、クリスマスの まほうと',
+          'たいせつな ひとへの やさしさを',
+          'わすれないでね。',
+        ]
+      : middle
+        ? [
+            'これからも、クリスマスの魔法と',
+            '大切な人へのやさしさを',
+            '忘れないでね。',
+          ]
+        : [
+            'これからも、クリスマスの魔法と',
+            '大切な人への思いやりを',
+            '忘れないでね。',
+          ],
   };
 }
 
 export function cardDescription(config: SantaConfig, year: number): string {
   const text = cardText(config);
-  return `Merry Christmas。Special Christmas Certificate。${text.name}。${text.thanks}${text.grown}${text.handover}${text.giver}が${text.gift}${text.magic}${text.kindness}With love from the North Pole. Santa Claus. Christmas ${year}`;
+  return `Merry Christmas。Special Christmas Certificate。${text.name}。${text.thanks.join('')}${text.grown}${text.handover}${text.giver}が${text.gift.join('')}${text.wish.join('')}With love from the North Pole. Santa Claus. Christmas ${year}`;
 }
 
 export default function ChristmasCard({
@@ -33,6 +56,8 @@ export default function ChristmasCard({
   cardRef: React.RefObject<HTMLDivElement | null>;
 }) {
   const text = cardText(config);
+  const nameSize = Math.min(17, 300 / Array.from(text.name).length);
+  const giverSize = Math.min(12, 300 / (Array.from(text.giver).length + 1));
   return (
     <div className="certificate" ref={cardRef}>
       <div className="certificate-border">
@@ -72,21 +97,35 @@ export default function ChristmasCard({
         <div className="certificate-santa">
           <SantaIllustration />
         </div>
-        <div className="certificate-name">{text.name}</div>
+        <div className="certificate-name" style={{ fontSize: nameSize }}>
+          {text.name}
+        </div>
         <div className="certificate-body">
-          <p>{text.thanks}</p>
           <p>
-            {text.grown}
-            <br />
-            {text.handover}
-            <br />
-            <strong>{text.giver}</strong>が<br />
-            {text.gift}
+            {text.thanks.map((line) => (
+              <span className="certificate-line" key={line}>
+                {line}
+              </span>
+            ))}
           </p>
           <p>
-            {text.magic}
-            <br />
-            {text.kindness}
+            <span className="certificate-line">{text.grown}</span>
+            <span className="certificate-line">{text.handover}</span>
+            <span className="certificate-line" style={{ fontSize: giverSize }}>
+              <strong>{text.giver}</strong>が
+            </span>
+            {text.gift.map((line) => (
+              <span className="certificate-line" key={line}>
+                {line}
+              </span>
+            ))}
+          </p>
+          <p>
+            {text.wish.map((line) => (
+              <span className="certificate-line" key={line}>
+                {line}
+              </span>
+            ))}
           </p>
         </div>
         <div className="certificate-signature">

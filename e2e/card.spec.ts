@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 
-async function reachCard(page: Page, skipAnimation = true) {
+async function reachCard(page: Page, skipAnimation = true, age = '15') {
   await page.goto('/');
   await page.getByRole('button', { name: 'はじめる' }).click();
   await page.getByLabel(/お子さまの名前/).fill('長い名前'.repeat(5));
-  await page.getByLabel(/お子さまの年齢/).selectOption('15');
+  await page.getByLabel(/お子さまの年齢/).selectOption(age);
   await page.getByLabel(/プレゼントを引き継ぐ人/).selectOption('other');
   await page.getByLabel(/その他の呼び方/).fill('おうちの人'.repeat(6));
   await page.getByRole('button', { name: '内容を確認する' }).click();
@@ -34,6 +34,35 @@ async function reachCard(page: Page, skipAnimation = true) {
   await expect(
     page.getByRole('heading', { name: 'きみへのクリスマスカード' }),
   ).toBeVisible({ timeout: 10000 });
+}
+
+async function expectCardLinesFit(page: Page) {
+  const wrappedLines = await page
+    .locator('.certificate-name, .certificate-line')
+    .evaluateAll((elements) =>
+      elements.flatMap((element) => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        const tops: number[] = [];
+        let node: Node | null;
+        while ((node = walker.nextNode())) {
+          const text = node.textContent ?? '';
+          for (let i = 0; i < text.length; i++) {
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const rect = range.getBoundingClientRect();
+            if (
+              rect.width &&
+              !tops.some((top) => Math.abs(top - rect.top) < 2)
+            ) {
+              tops.push(rect.top);
+            }
+          }
+        }
+        return tops.length > 1 ? [element.textContent] : [];
+      }),
+    );
+  expect(wrappedLines).toEqual([]);
 }
 
 test('長い入力をカードに反映し、1200×1800 PNG を保存して初期化する', async ({
@@ -82,6 +111,7 @@ test('長い入力をカードに反映し、1200×1800 PNG を保存して初�
       );
     });
   expect(overflow).toBe(false);
+  await expectCardLinesFit(page);
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('link', { name: 'クリスマスカードを保存する' }).click();
   const download = await downloadPromise;
@@ -114,43 +144,38 @@ test('開封演出後にカードから同じ設定でメッセージを再生�
   await expect(page.getByText('設定内容')).not.toBeVisible();
 });
 
-test('画像共有に対応した端末ではタップで PNG を共有できる', async ({
-  page,
-}) => {
+test('共有対応端末でも共有ボタンを表示せず保存できる', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'canShare', {
       configurable: true,
-      value: (data: ShareData) => data.files?.[0]?.type === 'image/png',
+      value: () => true,
     });
     Object.defineProperty(navigator, 'share', {
       configurable: true,
-      value: (data: ShareData) => {
-        if (!document.documentElement.dataset.shareAttempted) {
-          document.documentElement.dataset.shareAttempted = 'yes';
-          throw new Error('share unavailable');
-        }
-        document.documentElement.dataset.sharedFile = data.files?.[0]?.name;
-        return Promise.resolve();
-      },
+      value: () => Promise.resolve(),
     });
   });
   await reachCard(page, false);
-  const shareButton = page.getByRole('button', { name: 'カードを共有する' });
-  await expect(shareButton).toBeVisible({ timeout: 30000 });
-  await shareButton.click();
+  await expect(page.locator('.card-preview img')).toBeVisible({
+    timeout: 30000,
+  });
+  await expect(page.getByRole('button', { name: /共有/ })).toHaveCount(0);
   await expect(
-    page.getByRole('alert').filter({ hasText: '共有できませんでした' }),
+    page.getByRole('link', { name: 'クリスマスカードを保存する' }),
   ).toBeVisible();
-  await shareButton.click();
   await expect(
-    page.getByRole('alert').filter({ hasText: '共有できませんでした' }),
-  ).not.toBeVisible();
-  const year = await page.evaluate(() => new Date().getFullYear());
-  await expect(page.locator('html')).toHaveAttribute(
-    'data-shared-file',
-    `santa-christmas-card-${year}.png`,
-  );
+    page.getByText('画像を長押しして保存することもできます。'),
+  ).toBeVisible();
+});
+
+test('9〜11歳向けカードの各行が意図せず折り返されない', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await reachCard(page, false, '10');
+  await expect(page.locator('.card-preview img')).toBeVisible({
+    timeout: 30000,
+  });
+  await expectCardLinesFit(page);
 });
 
 test('低年齢向けの表記がプレビューからカード画像まで反映される', async ({
@@ -167,7 +192,9 @@ test('低年齢向けの表記がプレビューからカード画像まで反�
   await page.getByRole('button', { name: '内容を確認する' }).click();
   await page.getByText('チャットメッセージのプレビュー').click();
   await expect(page.locator('.preview-content')).toContainText('6ねんかん');
-  await expect(page.locator('.preview-content')).toContainText('けいやく');
+  await expect(page.locator('.preview-content')).toContainText(
+    'やくそくは おわる',
+  );
   await page.clock.install();
   await page
     .getByRole('button', { name: 'サンタからのメッセージを受け取る' })
@@ -225,6 +252,7 @@ test('低年齢向けの表記がプレビューからカード画像まで反�
       );
     }),
   ).toBe(false);
+  await expectCardLinesFit(page);
   await expect(
     page.getByRole('link', { name: 'クリスマスカードをほぞんする' }),
   ).toBeVisible();

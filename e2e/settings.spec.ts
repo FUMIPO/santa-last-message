@@ -25,7 +25,7 @@ test('保護者が設定を確認し修正・リセットできる', async ({ pa
   await page.getByText('チャットメッセージのプレビュー').click();
   await expect(
     page.getByText(
-      '実はな、わしとおうちの人との約束には、特別な決まりがあったんじゃ。',
+      '実はな、わしとおうちの人は、プレゼントについて特別な約束をしていたんじゃ。',
     ),
   ).toBeVisible();
   await expect(

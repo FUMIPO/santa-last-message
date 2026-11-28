@@ -63,7 +63,11 @@ export default function NotificationScreen({
                 <strong>Santa Claus</strong>
                 <p>{t('北極からの新着メッセージ')}</p>
               </div>
-              <span className="unread-icon" role="img" aria-label={t('未読')}>
+              <span
+                className="unread-icon"
+                role="img"
+                aria-label={age <= 8 ? 'まだ よんでいない' : t('未読')}
+              >
                 <Mail size={18} aria-hidden="true" />
               </span>
             </div>

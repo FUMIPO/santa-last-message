@@ -47,3 +47,9 @@
 - Cloudflare Pages 向けに Node.js 24 を `.node-version` で指定し、README に公開手順を記載。
 - iPhone Safari の実機確認は未実施（`docs/iphone-safari-checklist.md`）。GitHub への push と公開も未実施。公開はユーザーの許可後に行う。
 - ESLint 9 のサポート終了は既知の課題。依存プラグインの ESLint 10 対応後に更新する。
+
+## その後の変更
+
+- カードの共有ボタンを削除し、PNG のダウンロードと画像の長押し保存を残す。iPhone Safari 実機での保存確認は未実施。
+- 子どもの年齢に合わせて言葉選びと表記を見直し、カードを意味の区切りで改行。名前や引き継ぐ人が長い場合は文字サイズを調整する。
+- lint・型チェック・整形チェック・単体テスト27件・Chromium／Android 相当の Chromium／モバイル WebKit の E2E 33件・静的ビルドに成功。カードの各行が意図せず折り返されないことも検証。

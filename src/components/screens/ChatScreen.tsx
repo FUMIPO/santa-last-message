@@ -46,7 +46,8 @@ export default function ChatScreen({
         <div>
           <h1 tabIndex={-1}>Santa Claus</h1>
           <p>
-            <span aria-hidden="true" /> {t('北極から接続中')}
+            <span aria-hidden="true" />{' '}
+            {config.age <= 8 ? 'ほっきょくに いるよ' : t('北極から接続中')}
           </p>
         </div>
         <Sparkles className="chat-header-star" size={20} aria-hidden="true" />
@@ -90,7 +91,9 @@ export default function ChatScreen({
               <i />
               <i />
             </span>
-            {t('サンタが入力中…')}
+            {config.age <= 8
+              ? 'サンタが おへんじを かいているよ…'
+              : t('サンタが入力中…')}
           </div>
         )}
         {step.type === 'choice' && (

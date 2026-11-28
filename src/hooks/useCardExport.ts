@@ -3,7 +3,7 @@ import { toBlob } from 'html-to-image';
 
 type ExportState =
   | { status: 'loading' }
-  | { status: 'ready'; blob: Blob; url: string }
+  | { status: 'ready'; url: string }
   | { status: 'error' };
 
 export function useCardExport(cardRef: RefObject<HTMLDivElement | null>) {
@@ -39,7 +39,7 @@ export function useCardExport(cardRef: RefObject<HTMLDivElement | null>) {
         if (image.naturalWidth !== 1200 || image.naturalHeight !== 1800) {
           throw new Error('PNG のサイズが正しくありません。');
         }
-        if (!cancelled) setState({ status: 'ready', blob, url });
+        if (!cancelled) setState({ status: 'ready', url });
       } catch {
         if (url) {
           URL.revokeObjectURL(url);

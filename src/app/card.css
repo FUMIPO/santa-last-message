@@ -328,6 +328,9 @@
 .certificate-body p {
   margin: 6px 0;
 }
+.certificate-line {
+  display: block;
+}
 .certificate-body strong {
   color: #8b2332;
 }

@@ -55,10 +55,14 @@ test('通知から分岐チャットと贈りものまで進む（音声OFF）',
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'なあに？' })).toBeVisible();
   await page.clock.runFor(10000);
-  await expect(page.getByText(/実はな、わしとママとの約束/)).not.toBeVisible();
+  await expect(
+    page.getByText(/実はな、わしとママは、プレゼントについて約束/),
+  ).not.toBeVisible();
   await page.getByRole('button', { name: 'うん、聞いてるよ！' }).click();
   for (let i = 0; i < 4; i++) await page.clock.runFor(3500);
-  await expect(page.getByText(/実はな、わしとママとの約束/)).toBeVisible();
+  await expect(
+    page.getByText(/実はな、わしとママは、プレゼントについて約束/),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'ちょっとさみしいな。' }).click();
   for (let i = 0; i < 6; i++) await page.clock.runFor(3500);
   await expect(page.getByText(/さみしい気持ちになってもいい/)).toBeVisible();

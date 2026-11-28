@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <h2>保存について</h2>
         <p>
           入力情報を
-          Cookie、localStorage、sessionStorage、データベースに保存しません。ページの再読み込みや「最初に戻る」操作で入力内容は消えます。保存・共有したカード画像は、お使いの端末や共有先で管理してください。
+          Cookie、localStorage、sessionStorage、データベースに保存しません。ページの再読み込みや「最初に戻る」操作で入力内容は消えます。保存したカード画像は、お使いの端末で管理してください。
         </p>
         <h2>アクセス情報について</h2>
         <p>

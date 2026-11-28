@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { Download, RotateCcw, Share2, Sparkles } from 'lucide-react';
+import { useRef } from 'react';
+import { Download, RotateCcw, Sparkles } from 'lucide-react';
 import ChristmasCard, { cardDescription } from '../card/ChristmasCard';
 import { useCardExport } from '../../hooks/useCardExport';
 import { childText } from '../../lib/childText';
@@ -18,36 +18,8 @@ export default function CardScreen({
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const { state, retry } = useCardExport(cardRef);
-  const [shareError, setShareError] = useState('');
   const t = (text: string) => childText(config.age, text);
   const filename = `santa-christmas-card-${year}.png`;
-  const file =
-    state.status === 'ready'
-      ? new File([state.blob], filename, { type: 'image/png' })
-      : null;
-  const canShare =
-    file !== null &&
-    typeof navigator.share === 'function' &&
-    typeof navigator.canShare === 'function' &&
-    navigator.canShare({ files: [file] });
-
-  function share() {
-    if (!file) return;
-    setShareError('');
-    const reportError = (error: unknown) => {
-      if (error instanceof Error && error.name === 'AbortError') return;
-      setShareError(
-        '共有できませんでした。もう一度お試しいただくか、画像を保存してください。',
-      );
-    };
-    try {
-      void navigator
-        .share({ files: [file], title: 'Merry Christmas' })
-        .catch(reportError);
-    } catch (error) {
-      reportError(error);
-    }
-  }
 
   return (
     <section className="card-screen">
@@ -102,21 +74,6 @@ export default function CardScreen({
               <Download size={18} aria-hidden="true" />
               {t('クリスマスカードを保存する')}
             </a>
-            {canShare && (
-              <button
-                type="button"
-                className="button button-outline"
-                onClick={share}
-              >
-                <Share2 size={18} aria-hidden="true" />
-                {t('カードを共有する')}
-              </button>
-            )}
-            {shareError && (
-              <p className="field-error" role="alert">
-                {t(shareError)}
-              </p>
-            )}
           </div>
         </>
       )}

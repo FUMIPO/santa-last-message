@@ -111,7 +111,9 @@ test('入力エラー、確認、修正、初期化ができる', () => {
   expect(within(summary).getByText('はるかちゃん')).toBeInTheDocument();
   expect(within(summary).getByText('おうちの人')).toBeInTheDocument();
   fireEvent.click(screen.getByText('チャットメッセージのプレビュー'));
-  expect(screen.getByText(/わしとおうちの人との約束/)).toBeInTheDocument();
+  expect(
+    screen.getByText(/わしとおうちの人は、プレゼントについて約束/),
+  ).toBeInTheDocument();
   expect(
     screen.getByRole('button', { name: 'サンタからのメッセージを受け取る' }),
   ).toBeEnabled();

@@ -56,29 +56,28 @@ describe('チャット分岐', () => {
 });
 
 test.each([
-  [6, '6ねんかん', 'けいやく', 'やくそく'],
-  [8, '8ねんかん', 'けいやく', 'やくそく'],
-  [9, '9年間', 'けいやく', '約束'],
-  [11, '11年間', 'けいやく', '約束'],
-  [12, '12年間', '契約', '約束'],
-  [15, '15年間', '契約', '約束'],
-])(
-  '%i歳の表記と入力した名前・呼び方を保つ',
-  (age, years, contract, promise) => {
-    const scenario = buildScenario({
-      ...config,
-      age,
-      childName: '大切',
-      giftGiver: 'other',
-      customGiftGiver: '約束の人',
-    });
-    expect(scenario.introduction[1]).toContain('大切ちゃん');
-    expect(scenario.handover[0]).toContain('約束の人');
-    expect(scenario.handover[0]).toContain(`との${promise}`);
-    expect(scenario.handover[1]).toContain(years);
-    expect(scenario.handover[1]).toContain(contract);
-  },
-);
+  [6, '6ねんかん', 'やくそく', 'おわる'],
+  [8, '8ねんかん', 'やくそく', 'おわる'],
+  [9, '9年間', '約束', '終わる'],
+  [11, '11年間', '約束', '終わる'],
+  [12, '12年間', '約束', '終わり'],
+  [15, '15年間', '約束', '終わり'],
+])('%i歳の表記と入力した名前・呼び方を保つ', (age, years, promise, ending) => {
+  const scenario = buildScenario({
+    ...config,
+    age,
+    childName: '大切',
+    giftGiver: 'other',
+    customGiftGiver: '約束の人',
+  });
+  expect(scenario.introduction[1]).toContain('大切ちゃん');
+  expect(scenario.handover[0]).toContain('約束の人');
+  expect(scenario.handover[0]).toContain(promise);
+  expect(scenario.handover[1]).toContain(years);
+  expect(scenario.handover[2]).toContain(ending);
+  expect(scenario.handover.join('')).not.toMatch(/満了|まんりょう|けいやく/);
+  expect(scenario.handover[3]).toContain('約束の人');
+});
 
 test('Strict Modeでも順次表示し、返信まで待機し、タイマーを解除する', () => {
   vi.useFakeTimers();

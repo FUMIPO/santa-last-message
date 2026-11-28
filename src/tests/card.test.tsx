@@ -39,7 +39,7 @@ test('低年齢向けカードと画像の代替テキストは同じ表記で�
     '大切ちゃんへ',
     '6ねんかん',
     '約束の人',
-    'クリスマスのまほう',
+    'クリスマスの まほう',
   ]) {
     expect(container).toHaveTextContent(phrase);
     expect(description).toContain(phrase);
