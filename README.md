@@ -4,7 +4,6 @@
 
 公開 URL：[https://santa-last-message.pages.dev/](https://santa-last-message.pages.dev/)
 
-以前の Vite プロジェクトは `vite-original/` に保管しています。Next.js アプリはこのフォルダーの直下です。
 
 ## 開発
 
